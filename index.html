@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#171221">
+
+  <title>Hobbyverse</title>
+
+  <style>
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      margin: 0;
+
+      font-family: Arial, sans-serif;
+
+      background: #171221;
+
+      color: #fff;
+
+    }
+
+    header {
+
+      padding: 25px 20px;
+
+      background: #211a31;
+
+      border-bottom: 1px solid #3a2d4f;
+
+    }
+
+    header h1 { margin: 0; color: #c9a7ff; }
+
+    header p { color: #c3b8d1; }
+
+    main { padding: 22px 18px; max-width: 650px; margin: auto; }
+
+    .welcome {
+
+      background: linear-gradient(135deg, #503078, #252044);
+
+      padding: 25px;
+
+      border-radius: 20px;
+
+    }
+
+    .welcome h2 { margin-top: 0; }
+
+    .xp {
+
+      background: #2a2238;
+
+      padding: 17px;
+
+      border-radius: 15px;
+
+      margin: 20px 0;
+
+    }
+
+    .bar {
+
+      height: 10px;
+
+      background: #51465f;
+
+      border-radius: 20px;
+
+      overflow: hidden;
+
+    }
+
+    .progress {
+
+      height: 100%;
+
+      width: 0%;
+
+      background: #b78cff;
+
+    }
+
+    .hobby {
+
+      background: #272033;
+
+      padding: 18px;
+
+      border-radius: 15px;
+
+      margin: 12px 0;
+
+      border: 1px solid #40344f;
+
+    }
+
+    button {
+
+      background: #c39aff;
+
+      color: #21152e;
+
+      border: 0;
+
+      padding: 12px 17px;
+
+      border-radius: 10px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+
+    }
+
+    .hobby button { margin-top: 8px; }
+
+    .muted { color: #c3b8d1; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Hobbyverse ✨</h1>
+
+    <p>Your journey. Your hobbies. Your next level.</p>
+
+  </header>
+
+  <main>
+
+    <section class="welcome">
+
+      <h2>Discover what you love 💜</h2>
+
+      <p>Learn something new, complete projects and level up!</p>
+
+      <button onclick="showHobbies()">Explore hobbies</button>
+
+    </section>
+
+    <section class="xp">
+
+      <h3>Your progress</h3>
+
+      <p id="level">Level 1 · Beginner</p>
+
+      <p id="points">0 XP</p>
+
+      <div class="bar">
+
+        <div class="progress" id="progress"></div>
+
+      </div>
+
+      <p class="muted" id="next">100 XP until Level 2</p>
+
+    </section>
+
+    <h2>Choose your first hobby 🎨</h2>
+
+    <div id="hobbies">
+
+      <div class="hobby">
+
+        <h3>🧶 Crochet</h3>
+
+        <p class="muted">Learn stitches and create beautiful projects.</p>
+
+        <button onclick="startHobby('Crochet')">Start learning</button>
+
+      </div>
+
+      <div class="hobby">
+
+        <h3>🎨 Painting</h3>
+
+        <p class="muted">Discover colours and learn to paint.</p>
+
+        <button onclick="startHobby('Painting')">Start learning</button>
+
+      </div>
+
+      <div class="hobby">
+
+        <h3>🧁 Baking</h3>
+
+        <p class="muted">Learn to bake delicious treats.</p>
+
+        <button onclick="startHobby('Baking')">Start learning</button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    let xp = 0;
+
+    function updateProgress() {
+
+      const level = Math.floor(xp / 100) + 1;
+
+      const progress = xp % 100;
+
+      document.getElementById('level').textContent =
+
+        'Level ' + level + ' · ' + (level === 1 ? 'Beginner' : 'Creator');
+
+      document.getElementById('points').textContent = xp + ' XP';
+
+      document.getElementById('progress').style.width = progress + '%';
+
+      document.getElementById('next').textContent =
+
+        (100 - progress) + ' XP until Level ' + (level + 1);
+
+    }
+
+    function startHobby(name) {
+
+      alert('Welcome to your ' + name + ' journey! 💜');
+
+      xp += 10;
+
+      updateProgress();
+
+    }
+
+    function showHobbies() {
+
+      document.getElementById('hobbies').scrollIntoView({
+
+        behavior: 'smooth'
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>
