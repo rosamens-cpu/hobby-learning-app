@@ -380,7 +380,40 @@ footer {
 
 </main>
 
-<nav class="bottom-nav">
+
+<section id="crochetLesson" style="display:none; background:#fff; padding:22px; border-radius:20px; margin:20px 0;">
+
+  <button onclick="closeLesson()" style="background:#eee7f7; padding:10px 15px; border-radius:10px;">
+    ← Back to hobbies
+  </button>
+
+  <h2 style="color:#8064a9;">🧶 Your Crochet Journey</h2>
+
+  <p>Welcome to your first crochet lesson!</p>
+
+  <h3>Lesson 1: Getting Started</h3>
+
+  <p>In this lesson, you'll learn what crochet is and discover the basic materials used to get started.</p>
+
+  <h3>What you'll learn:</h3>
+  <ul>
+    <li>What crochet means</li>
+    <li>How crochet projects are made</li>
+    <li>What beginners need to learn</li>
+  </ul>
+
+  <div style="background:#f5e1e5; padding:15px; border-radius:15px;">
+    <h3>🌷 Your first challenge</h3>
+    <p>Explore three crochet projects you'd love to make one day.</p>
+  </div>
+
+  <button onclick="completeLesson()" style="background:#8064a9; color:white; padding:13px 18px; border-radius:12px; margin-top:15px;">
+    Complete lesson +20 XP
+  </button>
+
+</section>
+
+  <nav class="bottom-nav">
   <button class="nav-item active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <strong>⌂</strong>Home
   </button>
@@ -418,10 +451,33 @@ function updateProgress() {
   localStorage.setItem('hobbyverseXP', xp);
 }
 
+
 function startHobby(name) {
-  alert('Welcome to your ' + name + ' journey! 💗');
-  xp += 10;
+  if (name === 'Crochet') {
+    document.getElementById('crochetLesson').style.display = 'block';
+    document.getElementById('crochetLesson').scrollIntoView({
+      behavior: 'smooth'
+    });
+  } else {
+    alert('Your ' + name + ' lessons are coming soon! 💗');
+  }
+}
+
+function closeLesson() {
+  document.getElementById('crochetLesson').style.display = 'none';
+  scrollToHobbies();
+}
+
+function completeLesson() {
+  if (localStorage.getItem('crochetLessonCompleted') === 'yes') {
+    alert('You have already completed this lesson! 🌷');
+    return;
+  }
+
+  xp += 20;
+  localStorage.setItem('crochetLessonCompleted', 'yes');
   updateProgress();
+  alert('Amazing! You earned 20 XP! 🎉');
 }
 
 function scrollToHobbies() {
