@@ -1,259 +1,448 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf7f2">
+<title>Hobbyverse</title>
 
-  <meta charset="UTF-8">
+<style>
+:root {
+  --cream: #faf7f2;
+  --white: #ffffff;
+  --purple: #8064a9;
+  --light-purple: #eee7f7;
+  --pink: #f5e1e5;
+  --green: #e3eee3;
+  --dark: #342d3c;
+  --muted: #8e8792;
+}
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+* { box-sizing: border-box; }
 
-  <meta name="theme-color" content="#171221">
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
-  <title>Hobbyverse</title>
+header {
+  padding: 23px 20px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-  <style>
+.logo {
+  color: var(--purple);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
 
-    * { box-sizing: border-box; }
+.avatar {
+  background: var(--pink);
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
 
-    body {
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 8px 19px 110px;
+}
 
-      margin: 0;
+.hello {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
 
-      font-family: Arial, sans-serif;
+h1 {
+  font-size: 29px;
+  line-height: 1.2;
+  margin: 0 0 19px;
+  letter-spacing: -1px;
+}
 
-      background: #171221;
+.hero {
+  background: linear-gradient(135deg, #e9def5, #f6e5e9);
+  border-radius: 25px;
+  padding: 23px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
 
-      color: #fff;
+.hero h2 {
+  font-size: 23px;
+  max-width: 240px;
+  margin: 0 0 10px;
+}
 
-    }
+.hero p {
+  color: #6d6276;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 230px;
+}
 
-    header {
+.hero .flower {
+  position: absolute;
+  right: 12px;
+  bottom: 5px;
+  font-size: 82px;
+}
 
-      padding: 25px 20px;
+button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
 
-      background: #211a31;
+.primary {
+  background: var(--purple);
+  color: white;
+  padding: 13px 18px;
+  border-radius: 13px;
+  font-weight: 700;
+  margin-top: 7px;
+}
 
-      border-bottom: 1px solid #3a2d4f;
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 26px 0 13px;
+}
 
-    }
+.section-title h2 {
+  font-size: 19px;
+  margin: 0;
+}
 
-    header h1 { margin: 0; color: #c9a7ff; }
+.section-title span {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+}
 
-    header p { color: #c3b8d1; }
+.progress-card {
+  background: var(--white);
+  border-radius: 19px;
+  padding: 18px;
+  box-shadow: 0 5px 18px #392b3b0b;
+}
 
-    main { padding: 22px 18px; max-width: 650px; margin: auto; }
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .welcome {
+.level {
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 14px;
+}
 
-      background: linear-gradient(135deg, #503078, #252044);
+.xp {
+  font-weight: 700;
+  font-size: 14px;
+}
 
-      padding: 25px;
+.track {
+  height: 10px;
+  background: #eee9f0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 13px 0 8px;
+}
 
-      border-radius: 20px;
+.fill {
+  width: 0%;
+  height: 100%;
+  background: #a88cc9;
+  border-radius: 20px;
+  transition: width .3s;
+}
 
-    }
+.small {
+  color: var(--muted);
+  font-size: 12px;
+}
 
-    .welcome h2 { margin-top: 0; }
+.hobby-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 
-    .xp {
+.hobby-card {
+  border-radius: 19px;
+  padding: 17px;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 
-      background: #2a2238;
+.crochet { background: var(--pink); }
+.painting { background: var(--light-purple); }
+.baking { background: var(--green); }
+.gardening { background: #f4eadb; }
 
-      padding: 17px;
+.hobby-icon { font-size: 35px; }
 
-      border-radius: 15px;
+.hobby-card h3 {
+  font-size: 16px;
+  margin: 10px 0 4px;
+}
 
-      margin: 20px 0;
+.hobby-card p {
+  color: #756e79;
+  font-size: 12px;
+  margin: 0 0 10px;
+}
 
-    }
+.hobby-card button {
+  background: #ffffffc9;
+  color: var(--dark);
+  border-radius: 10px;
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
 
-    .bar {
+.challenge {
+  background: #e5eee5;
+  border-radius: 19px;
+  padding: 19px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
 
-      height: 10px;
+.challenge-icon { font-size: 34px; }
 
-      background: #51465f;
+.challenge h3 {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
 
-      border-radius: 20px;
+.challenge p {
+  font-size: 12px;
+  color: #718072;
+  margin: 0;
+}
 
-      overflow: hidden;
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffffed;
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #eee8ef;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px calc(13px + env(safe-area-inset-bottom));
+  z-index: 5;
+}
 
-    }
+.nav-item {
+  color: #9b929f;
+  font-size: 11px;
+  text-align: center;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
 
-    .progress {
+.nav-item strong { font-size: 20px; }
+.nav-item.active { color: var(--purple); }
 
-      height: 100%;
-
-      width: 0%;
-
-      background: #b78cff;
-
-    }
-
-    .hobby {
-
-      background: #272033;
-
-      padding: 18px;
-
-      border-radius: 15px;
-
-      margin: 12px 0;
-
-      border: 1px solid #40344f;
-
-    }
-
-    button {
-
-      background: #c39aff;
-
-      color: #21152e;
-
-      border: 0;
-
-      padding: 12px 17px;
-
-      border-radius: 10px;
-
-      font-weight: bold;
-
-      cursor: pointer;
-
-    }
-
-    .hobby button { margin-top: 8px; }
-
-    .muted { color: #c3b8d1; }
-
-  </style>
-
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 28px 0 10px;
+}
+</style>
 </head>
 
 <body>
 
-  <header>
+<header>
+  <div class="logo">hobbyverse ✿</div>
+  <div class="avatar">🌷</div>
+</header>
 
-    <h1>Hobbyverse ✨</h1>
+<main>
 
-    <p>Your journey. Your hobbies. Your next level.</p>
+<p class="hello">A little creativity goes a long way</p>
 
-  </header>
+<h1>Discover what you love. 💗</h1>
 
-  <main>
+<section class="hero">
+  <h2>Your next favourite hobby is waiting.</h2>
+  <p>Learn something new, create beautiful things and grow at your own pace.</p>
+  <button class="primary" onclick="scrollToHobbies()">Explore hobbies →</button>
+  <div class="flower">🌸</div>
+</section>
 
-    <section class="welcome">
+<div class="section-title">
+  <h2>Your creative journey</h2>
+  <span>⭐ My progress</span>
+</div>
 
-      <h2>Discover what you love 💜</h2>
+<section class="progress-card">
+  <div class="progress-top">
+    <span class="level" id="level">Level 1 · Beginner</span>
+    <span class="xp" id="points">0 XP</span>
+  </div>
+  <div class="track">
+    <div class="fill" id="progress"></div>
+  </div>
+  <div class="small" id="next">100 XP until Level 2</div>
+</section>
 
-      <p>Learn something new, complete projects and level up!</p>
+<div class="section-title" id="hobbies">
+  <h2>Find your hobby</h2>
+  <span>Explore all ✨</span>
+</div>
 
-      <button onclick="showHobbies()">Explore hobbies</button>
+<section class="hobby-grid">
 
-    </section>
-
-    <section class="xp">
-
-      <h3>Your progress</h3>
-
-      <p id="level">Level 1 · Beginner</p>
-
-      <p id="points">0 XP</p>
-
-      <div class="bar">
-
-        <div class="progress" id="progress"></div>
-
-      </div>
-
-      <p class="muted" id="next">100 XP until Level 2</p>
-
-    </section>
-
-    <h2>Choose your first hobby 🎨</h2>
-
-    <div id="hobbies">
-
-      <div class="hobby">
-
-        <h3>🧶 Crochet</h3>
-
-        <p class="muted">Learn stitches and create beautiful projects.</p>
-
-        <button onclick="startHobby('Crochet')">Start learning</button>
-
-      </div>
-
-      <div class="hobby">
-
-        <h3>🎨 Painting</h3>
-
-        <p class="muted">Discover colours and learn to paint.</p>
-
-        <button onclick="startHobby('Painting')">Start learning</button>
-
-      </div>
-
-      <div class="hobby">
-
-        <h3>🧁 Baking</h3>
-
-        <p class="muted">Learn to bake delicious treats.</p>
-
-        <button onclick="startHobby('Baking')">Start learning</button>
-
-      </div>
-
+  <div class="hobby-card crochet">
+    <div>
+      <div class="hobby-icon">🧶</div>
+      <h3>Crochet</h3>
+      <p>Make something beautiful.</p>
     </div>
+    <button onclick="startHobby('Crochet')">Start learning →</button>
+  </div>
 
-  </main>
+  <div class="hobby-card painting">
+    <div>
+      <div class="hobby-icon">🎨</div>
+      <h3>Painting</h3>
+      <p>Bring your imagination to life.</p>
+    </div>
+    <button onclick="startHobby('Painting')">Start learning →</button>
+  </div>
 
-  <script>
+  <div class="hobby-card baking">
+    <div>
+      <div class="hobby-icon">🧁</div>
+      <h3>Baking</h3>
+      <p>Create delicious treats.</p>
+    </div>
+    <button onclick="startHobby('Baking')">Start learning →</button>
+  </div>
 
-    let xp = 0;
+  <div class="hobby-card gardening">
+    <div>
+      <div class="hobby-icon">🌱</div>
+      <h3>Gardening</h3>
+      <p>Grow something of your own.</p>
+    </div>
+    <button onclick="startHobby('Gardening')">Start learning →</button>
+  </div>
 
-    function updateProgress() {
+</section>
 
-      const level = Math.floor(xp / 100) + 1;
+<div class="section-title">
+  <h2>Today's little challenge</h2>
+  <span>+20 XP</span>
+</div>
 
-      const progress = xp % 100;
+<section class="challenge">
+  <div class="challenge-icon">🌼</div>
+  <div>
+    <h3>Try something creative today!</h3>
+    <p>Take the first step towards a new hobby.</p>
+  </div>
+</section>
 
-      document.getElementById('level').textContent =
+<footer>
+  Made with creativity and love ✿<br>
+  Welcome to Hobbyverse.
+</footer>
 
-        'Level ' + level + ' · ' + (level === 1 ? 'Beginner' : 'Creator');
+</main>
 
-      document.getElementById('points').textContent = xp + ' XP';
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <strong>⌂</strong>Home
+  </button>
+  <button class="nav-item" onclick="scrollToHobbies()">
+    <strong>✿</strong>Hobbies
+  </button>
+  <button class="nav-item" onclick="showProgress()">
+    <strong>☆</strong>Progress
+  </button>
+  <button class="nav-item" onclick="showProfile()">
+    <strong>♡</strong>Profile
+  </button>
+</nav>
 
-      document.getElementById('progress').style.width = progress + '%';
+<script>
 
-      document.getElementById('next').textContent =
+let xp = Number(localStorage.getItem('hobbyverseXP') || 0);
 
-        (100 - progress) + ' XP until Level ' + (level + 1);
+function updateProgress() {
+  const level = Math.floor(xp / 100) + 1;
+  const progress = xp % 100;
 
-    }
+  document.getElementById('level').textContent =
+    'Level ' + level + ' · ' +
+    (level === 1 ? 'Beginner' : 'Creator');
 
-    function startHobby(name) {
+  document.getElementById('points').textContent = xp + ' XP';
 
-      alert('Welcome to your ' + name + ' journey! 💜');
+  document.getElementById('progress').style.width =
+    progress + '%';
 
-      xp += 10;
+  document.getElementById('next').textContent =
+    (100 - progress) + ' XP until Level ' + (level + 1);
 
-      updateProgress();
+  localStorage.setItem('hobbyverseXP', xp);
+}
 
-    }
+function startHobby(name) {
+  alert('Welcome to your ' + name + ' journey! 💗');
+  xp += 10;
+  updateProgress();
+}
 
-    function showHobbies() {
+function scrollToHobbies() {
+  document.getElementById('hobbies').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
 
-      document.getElementById('hobbies').scrollIntoView({
+function showProgress() {
+  document.querySelector('.progress-card').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
 
-        behavior: 'smooth'
+function showProfile() {
+  alert('Your Hobbyverse profile is coming soon! 🌷');
+}
 
-      });
+updateProgress();
 
-    }
-
-  </script>
+</script>
 
 </body>
-
 </html>
