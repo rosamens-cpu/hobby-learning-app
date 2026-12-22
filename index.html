@@ -381,35 +381,46 @@ footer {
 </main>
 
 
-<section id="crochetLesson" style="display:none; background:#fff; padding:22px; border-radius:20px; margin:20px 0;">
+
+<section id="crochetLesson" style="background:#fff; padding:22px; border-radius:20px; margin:20px 0;">
 
   <button onclick="closeLesson()" style="background:#eee7f7; padding:10px 15px; border-radius:10px;">
     ← Back to hobbies
   </button>
 
   <h2 style="color:#8064a9;">🧶 Your Crochet Journey</h2>
+  <p>Learn crochet one little step at a time!</p>
 
-  <p>Welcome to your first crochet lesson!</p>
-
-  <h3>Lesson 1: Getting Started</h3>
-
-  <p>In this lesson, you'll learn what crochet is and discover the basic materials used to get started.</p>
-
-  <h3>What you'll learn:</h3>
-  <ul>
-    <li>What crochet means</li>
-    <li>How crochet projects are made</li>
-    <li>What beginners need to learn</li>
-  </ul>
-
-  <div style="background:#f5e1e5; padding:15px; border-radius:15px;">
-    <h3>🌷 Your first challenge</h3>
-    <p>Explore three crochet projects you'd love to make one day.</p>
+  <div style="background:#e3eee3; padding:15px; border-radius:15px; margin:15px 0;">
+    <h3>🌷 Your learning path</h3>
+    <p>Complete each lesson to unlock the next one.</p>
   </div>
 
-  <button onclick="completeLesson()" style="background:#8064a9; color:white; padding:13px 18px; border-radius:12px; margin-top:15px;">
-    Complete lesson +20 XP
-  </button>
+  <div id="lesson1" style="padding:16px; background:#f5e1e5; border-radius:15px; margin:12px 0;">
+    <h3>1. Crochet Basics</h3>
+    <p>Discover what crochet is and learn about the materials beginners use.</p>
+    <button onclick="finishCrochetLesson(1)" style="background:#8064a9; color:white; padding:10px; border-radius:10px;">Complete lesson +20 XP</button>
+  </div>
+
+  <div id="lesson2" style="padding:16px; background:#eee7f7; border-radius:15px; margin:12px 0;">
+    <h3>2. Your First Stitches 🔒</h3>
+    <p>Learn about chain stitches and basic crochet techniques.</p>
+    <button onclick="finishCrochetLesson(2)" style="background:#8064a9; color:white; padding:10px; border-radius:10px;">Complete lesson +20 XP</button>
+  </div>
+
+  <div id="lesson3" style="padding:16px; background:#e3eee3; border-radius:15px; margin:12px 0;">
+    <h3>3. Make a Granny Square 🔒</h3>
+    <p>Discover how to create a simple granny square.</p>
+    <button onclick="finishCrochetLesson(3)" style="background:#8064a9; color:white; padding:10px; border-radius:10px;">Complete lesson +20 XP</button>
+  </div>
+
+  <div id="lesson4" style="padding:16px; background:#f4eadb; border-radius:15px; margin:12px 0;">
+    <h3>4. Make a Tote Bag 🔒</h3>
+    <p>Put your new skills together and work towards a crochet tote bag.</p>
+    <button onclick="finishCrochetLesson(4)" style="background:#8064a9; color:white; padding:10px; border-radius:10px;">Complete lesson +20 XP</button>
+  </div>
+
+  <p id="crochetMessage" style="color:#8064a9; font-weight:bold;"></p>
 
 </section>
 
@@ -463,10 +474,51 @@ function startHobby(name) {
   }
 }
 
-function closeLesson() {
-  document.getElementById('crochetLesson').style.display = 'none';
-  scrollToHobbies();
+
+let crochetCompleted = Number(
+  localStorage.getItem('crochetCompleted') || 0
+);
+
+function updateCrochetLessons() {
+  for (let i = 1; i <= 4; i++) {
+    const lesson = document.getElementById('lesson' + i);
+    const button = lesson.querySelector('button');
+
+    if (i <= crochetCompleted) {
+      button.textContent = 'Completed ✓';
+      button.disabled = true;
+    } else if (i === crochetCompleted + 1) {
+      button.textContent = 'Complete lesson +20 XP';
+      button.disabled = false;
+    } else {
+      button.textContent = 'Locked 🔒';
+      button.disabled = true;
+    }
+  }
 }
+
+function finishCrochetLesson(number) {
+  if (number !== crochetCompleted + 1) {
+    return;
+  }
+
+  crochetCompleted = number;
+
+  localStorage.setItem(
+    'crochetCompleted',
+    crochetCompleted
+  );
+
+  xp += 20;
+  updateProgress();
+  updateCrochetLessons();
+
+  document.getElementById('crochetMessage').textContent =
+    'Amazing! You unlocked your next lesson! 🌷';
+}
+
+updateCrochetLessons();
+
 
 function completeLesson() {
   if (localStorage.getItem('crochetLessonCompleted') === 'yes') {
