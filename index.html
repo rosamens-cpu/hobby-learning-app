@@ -399,6 +399,69 @@ footer {
   <div id="lesson1" style="padding:16px; background:#f5e1e5; border-radius:15px; margin:12px 0;">
     <h3>1. Crochet Basics</h3>
     <p>Discover what crochet is and learn about the materials beginners use.</p>
+    
+<div style="background:white; padding:15px; border-radius:15px; margin:12px 0;">
+
+  <h4>🌷 What is crochet?</h4>
+  <p>Crochet is a creative hobby where you use a hook and yarn to make things like bags, blankets, flowers and clothes.</p>
+
+  <h4>🧶 What do you need?</h4>
+  <ul>
+    <li>Yarn</li>
+    <li>A crochet hook</li>
+    <li>Scissors</li>
+    <li>A little patience and creativity!</li>
+  </ul>
+
+  <h4>✨ Your first mini task</h4>
+  <p>Explore different crochet projects and choose one you'd love to make someday.</p>
+
+</div>
+
+<div style="background:#eee7f7; padding:15px; border-radius:15px; margin:12px 0;">
+
+  <h4>👀 Explore crochet inspiration</h4>
+
+  <p>Here are some beautiful projects beginners can work towards:</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+
+    <div>
+      <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400" style="width:100%; border-radius:12px;">
+      <p>Handmade creations</p>
+    </div>
+
+    <div>
+      <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400" style="width:100%; border-radius:12px;">
+      <p>Creative projects</p>
+    </div>
+
+  </div>
+
+</div>
+
+<div style="background:#f5e1e5; padding:18px; border-radius:15px; margin:12px 0;">
+
+  <h4>🧠 Quick knowledge check!</h4>
+
+  <p><strong>What tool do you use to make crochet projects?</strong></p>
+
+  <button onclick="checkCrochetAnswer(false)" style="display:block; width:100%; padding:12px; margin:7px 0; border-radius:10px; background:white;">
+    A. A paintbrush
+  </button>
+
+  <button onclick="checkCrochetAnswer(true)" style="display:block; width:100%; padding:12px; margin:7px 0; border-radius:10px; background:white;">
+    B. A crochet hook
+  </button>
+
+  <button onclick="checkCrochetAnswer(false)" style="display:block; width:100%; padding:12px; margin:7px 0; border-radius:10px; background:white;">
+    C. A ruler
+  </button>
+
+  <p id="crochetQuizResult"></p>
+
+</div>
+
     <button onclick="finishCrochetLesson(1)" style="background:#8064a9; color:white; padding:10px; border-radius:10px;">Complete lesson +20 XP</button>
   </div>
 
@@ -440,6 +503,28 @@ footer {
 </nav>
 
 <script>
+
+<div style="background:#f5e1e5; padding:18px; border-radius:15px; margin:12px 0;">
+
+  <h4>🧠 Quick knowledge check!</h4>
+
+  <p><strong>What tool do you use to make crochet projects?</strong></p>
+
+  <button onclick="checkCrochetAnswer(false)" style="display:block; width:100%; padding:12px; margin:7px 0; border-radius:10px; background:white;">
+    A. A paintbrush
+  </button>
+
+  <button onclick="checkCrochetAnswer(true)" style="display:block; width:100%; padding:12px; margin:7px 0; border-radius:10px; background:white;">
+    B. A crochet hook
+  </button>
+
+  <button onclick="checkCrochetAnswer(false)" style="display:block; width:100%; padding:12px; margin:7px 0; border-radius:10px; background:white;">
+    C. A ruler
+  </button>
+
+  <p id="crochetQuizResult"></p>
+
+</div>
 
 let xp = Number(localStorage.getItem('hobbyverseXP') || 0);
 
